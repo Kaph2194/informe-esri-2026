@@ -93,7 +93,7 @@ window.__CSV = {"servicios": "fecha,mes,jornada,ruta,placa,pax_esri,pax_sisconge
 .tg-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0;display:flex;flex-direction:column;gap:var(--cds-gap-xs)}
 .tg-card.hl{border-color:var(--sc-blue);border-width:2px}
 .tg-lbl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.tg-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.tg-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(20px,2.1vw,var(--cds-font-size-title));font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
 .tg-row{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
 .tg-row span:first-child{color:var(--color-fg-muted)}
 .tg-chart{min-height:280px;position:relative}
@@ -642,7 +642,7 @@ dash.calc('novedades_total', {
     const st = U.st('kpis'); if (st !== 'ok') return U.wait(el, st);
     el.classList.remove('dash-skeleton');
     const v = U.row('kpis').tendencia_pct;
-    el.textContent = U.spct(v) + ' / mes';
+    el.textContent = U.spct(v) + '/mes';
     el.classList.toggle('tg-bad', v < 0); el.classList.toggle('tg-good', v > 0);
   });
 
